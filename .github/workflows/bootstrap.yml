@@ -64,13 +64,24 @@ jobs:
 
     - name: Configure ccache
       run: |
-        ccache --max-size=1G
+        ccache --max-size=2G
         ccache --set-config=compression=true
 
     - name: Build
       run: |
         # -k: build everything buildable and list all failures (still fails the step)
         cd ws && source env.sh && autoproj build --no-interactive -k
+
+    - name: Upload logs
+      # Full output of each package (the job log shows only the last 10 lines of each failure),
+      # also for successful builds, e.g. to check warnings
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: logs-${{ matrix.os }}
+        path: ws/install/**/log/
+        if-no-files-found: ignore
+        retention-days: 14
 
     - name: Show ccache stats
       if: always()
