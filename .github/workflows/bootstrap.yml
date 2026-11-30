@@ -1,0 +1,83 @@
+name: bootstrap CI
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+  schedule:
+    - cron: '0 0 * * 1-5'
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+      fail-fast: false
+    runs-on: ${{ matrix.os }}
+    steps:
+    - name: Checkout package set
+      uses: actions/checkout@v7
+      with:
+        path: dfki.ric
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get -y update && sudo apt-get -y install wget ruby-dev git build-essential ccache
+        git config --global user.name "GitHub runner" && git config --global user.email "runner@github.com"
+
+    - name: Bootstrap
+      run: |
+        mkdir ws && cd ws
+        wget https://rock-robotics.org/autoproj_bootstrap
+        # No buildconf repository: the bootstrap installs .ci/manifest into autoproj's default
+        # configuration
+        ruby autoproj_bootstrap --no-interactive \
+          --seed-config="$GITHUB_WORKSPACE/dfki.ric/.ci/seed-config.yml" \
+          "$GITHUB_WORKSPACE/dfki.ric/.ci/manifest"
+        # Build the checked-out commit (for PRs: the merge commit), not master from GitHub
+        sed -i "s|github: dfki-ric/dfki-ric-package_set|$GITHUB_WORKSPACE/dfki.ric|" autoproj/manifest
+        grep -qF -- "- $GITHUB_WORKSPACE/dfki.ric" autoproj/manifest
+        # Use ccache for all CMake packages
+        cat >> autoproj/init.rb <<'EOF'
+        Autobuild::CMake.define 'CMAKE_C_COMPILER_LAUNCHER', 'ccache'
+        Autobuild::CMake.define 'CMAKE_CXX_COMPILER_LAUNCHER', 'ccache'
+        EOF
+        # Check out the package sets. The package set overrides (e.g. the branch of
+        # rock-package_set in overrides/ubuntu/*/overrides.yml) are linked into
+        # autoproj/overrides.d only during this first pass and apply from the next update on.
+        source env.sh && autoproj update --config --no-interactive
+
+    - name: Update
+      run: |
+        # -k: report all import/osdeps errors at once (still fails the step)
+        cd ws && source env.sh && autoproj update --no-interactive -k
+
+    - name: Restore ccache
+      id: ccache-restore
+      uses: actions/cache/restore@v4
+      with:
+        path: ~/.cache/ccache
+        key: ${{ matrix.os }}-ccache-${{ github.run_id }}
+        restore-keys: |
+          ${{ matrix.os }}-ccache-
+
+    - name: Configure ccache
+      run: |
+        ccache --max-size=1G
+        ccache --set-config=compression=true
+
+    - name: Build
+      run: |
+        # -k: build everything buildable and list all failures (still fails the step)
+        cd ws && source env.sh && autoproj build --no-interactive -k
+
+    - name: Show ccache stats
+      if: always()
+      run: ccache -sv
+    - name: Save ccache
+      if: always()
+      uses: actions/cache/save@v4
+      with:
+        path: ~/.cache/ccache
+        key: ${{ steps.ccache-restore.outputs.cache-primary-key }}

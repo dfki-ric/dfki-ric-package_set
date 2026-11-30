@@ -1,0 +1,16 @@
+# Minimal autoproj manifest that builds all packages of the dfki.ric package set.
+# Used by the bootstrap CI (.github/workflows/bootstrap.yml), which replaces the
+# package set entry with its checkout of the tested commit.
+#
+# To reproduce the CI in an empty directory:
+#   wget https://rock-robotics.org/autoproj_bootstrap
+#   wget https://raw.githubusercontent.com/dfki-ric/dfki-ric-package_set/master/.ci/manifest
+#   ruby autoproj_bootstrap manifest
+#   source env.sh && autoproj update --config && autoproj update && autoproj build
+# (The package set overrides apply only after the first update of the configuration.)
+
+package_sets:
+    - github: dfki-ric/dfki-ric-package_set
+
+layout:
+    - dfki.ric
