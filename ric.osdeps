@@ -13,4 +13,12 @@ qt4-opengl:
 ruby32: ignore
 
 octomap:
-    ubuntu: liboctomap-dev
+    default: liboctomap-dev
+slam/octomap:
+    osdep: octomap
+fcl:
+    default: libfcl-dev
+envire/fcl:
+    osdep: fcl
+external/fcl:
+    osdep: fcl
