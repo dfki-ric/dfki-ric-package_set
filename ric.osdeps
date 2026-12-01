@@ -8,9 +8,24 @@ qt4-opengl:
          '18.04, 20.04': libqt4-opengl-dev
          default: ignore
 
-# Only needed for Ubuntu24 until this gets merged:
-# https://github.com/orocos-toolchain/autoproj/pull/38
-ruby32: ignore
+# Same as in rock-package_set and orocos.toolchain, but without libboost-system-dev, which
+# Ubuntu 26.04 (Boost 1.90) does not have any more. On older releases, libboost-thread-dev and
+# libboost-filesystem-dev still pull in the versioned libboost-system*-dev.
+boost:
+    debian,ubuntu:
+        - libboost-dev
+        - libboost-graph-dev
+        - libboost-program-options-dev
+        - libboost-regex-dev
+        - libboost-thread-dev
+        - libboost-filesystem-dev
+        - libboost-iostreams-dev
+    gentoo: dev-libs/boost
+    fedora,opensuse: boost-devel
+    darwin: boost
+    arch,manjarolinux:
+        - boost
+        - boost-libs
 
 octomap:
     default: liboctomap-dev

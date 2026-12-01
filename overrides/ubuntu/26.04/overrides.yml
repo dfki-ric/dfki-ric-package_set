@@ -1,0 +1,54 @@
+### Pending PRs only required for Ubuntu 26.04 ###
+# Remove when merged
+
+# Boost 1.90 has no system component, PCL 1.15 needs C++17:
+# https://github.com/envire/slam-maps/pull/56
+- slam/maps:
+  branch: fix/cxx_standard
+
+# Boost 1.90 has no system component: https://github.com/rock-core/gui-vizkit3d/pull/86
+- gui/vizkit3d:
+  branch: fix/remove_boost_system_and_fix_warnings
+
+### End of 26.04 PRs ###
+
+
+# Same as for Ubuntu 22.04 and 24.04 (Qt5 instead of Qt4)
+- pkg_set:github:/rock-core/rock-package_set.git:
+  tag: ~
+  branch: feature/qt4-qt5-cleanup2
+  commit:
+
+- gui/robot_model:
+  branch: feature/qt4-qt5
+
+- gui/control_ui:
+  github: pierrewillenbrockdfki/gui-control_ui
+  branch: feature/qt4-qt5
+
+- gui/rock-display:
+  branch: feature/qt4-qt5
+
+- planning/sbpl_spline_primitives:
+  github: pierrewillenbrockdfki/planning-sbpl_spline_primitives
+  branch: feature/qt4-qt5
+
+- tutorials/designer_widget_tutorial:
+  github: pierrewillenbrockdfki/tutorials-designer_widget_tutorial
+  branch: feature/qt4-qt5
+
+- tutorials/vizkit3d_plugin_tutorial:
+  github: pierrewillenbrockdfki/tutorials-vizkit3d_plugin_tutorial
+  branch: feature/qt4-qt5
+
+- tutorials/rock_tutorial:
+  github: pierrewillenbrockdfki/tutorials-rock_tutorial
+  branch: feature/qt4-qt5
+
+- gui/orogen/qt_base:
+  github: pierrewillenbrockdfki/gui-orogen-qt_base
+  branch: feature/qt4-qt5
+
+- orogen:
+  github: pierrewillenbrockdfki/tools-orogen
+  branch: global-init-qt5-support

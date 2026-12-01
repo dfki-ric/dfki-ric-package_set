@@ -14,9 +14,11 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [ubuntu-22.04, ubuntu-24.04]
+        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04]
       fail-fast: false
     runs-on: ${{ matrix.os }}
+    # does not fail the workflow until 26.04 is supported
+    continue-on-error: ${{ matrix.os == 'ubuntu-26.04' }}
     steps:
     - name: Checkout package set
       uses: actions/checkout@v7
