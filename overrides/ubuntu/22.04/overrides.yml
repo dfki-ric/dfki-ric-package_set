@@ -37,3 +37,8 @@
   github: pierrewillenbrockdfki/tools-orogen
   branch: global-init-qt5-support
 
+# g2o master finds CHOLMOD only via the CMake config of SuiteSparse >= 7 (since 2f0720e5,
+# 2025-10-08), Ubuntu 22.04 has an older one
+- slam/g2o:
+  tag: 20241228_git
+
