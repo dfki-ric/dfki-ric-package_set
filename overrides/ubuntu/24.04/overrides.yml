@@ -19,10 +19,6 @@
 - gui/rock-display:
   branch: feature/qt4-qt5
 
-- planning/sbpl_spline_primitives:
-  github: pierrewillenbrockdfki/planning-sbpl_spline_primitives
-  branch: feature/qt4-qt5
-
 - tutorials/designer_widget_tutorial:
   github: pierrewillenbrockdfki/tutorials-designer_widget_tutorial
   branch: feature/qt4-qt5
@@ -31,10 +27,6 @@
   github: pierrewillenbrockdfki/tutorials-vizkit3d_plugin_tutorial
   branch: feature/qt4-qt5
 
-- tutorials/rock_tutorial:
-  github: pierrewillenbrockdfki/tutorials-rock_tutorial
-  branch: feature/qt4-qt5
-  
 - gui/orogen/qt_base:
   github: pierrewillenbrockdfki/gui-orogen-qt_base
   branch: feature/qt4-qt5

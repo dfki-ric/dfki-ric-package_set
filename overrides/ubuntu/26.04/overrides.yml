@@ -1,11 +1,6 @@
 ### Pending PRs only required for Ubuntu 26.04 ###
 # Remove when merged
 
-# Boost 1.90 has no system component, PCL 1.15 needs C++17:
-# https://github.com/envire/slam-maps/pull/56
-- slam/maps:
-  branch: fix/cxx_standard
-
 # Boost 1.90 has no system component: https://github.com/rock-core/gui-vizkit3d/pull/86
 - gui/vizkit3d:
   branch: fix/remove_boost_system_and_fix_warnings
@@ -47,20 +42,12 @@
 - gui/rock-display:
   branch: feature/qt4-qt5
 
-- planning/sbpl_spline_primitives:
-  github: pierrewillenbrockdfki/planning-sbpl_spline_primitives
-  branch: feature/qt4-qt5
-
 - tutorials/designer_widget_tutorial:
   github: pierrewillenbrockdfki/tutorials-designer_widget_tutorial
   branch: feature/qt4-qt5
 
 - tutorials/vizkit3d_plugin_tutorial:
   github: pierrewillenbrockdfki/tutorials-vizkit3d_plugin_tutorial
-  branch: feature/qt4-qt5
-
-- tutorials/rock_tutorial:
-  github: pierrewillenbrockdfki/tutorials-rock_tutorial
   branch: feature/qt4-qt5
 
 - gui/orogen/qt_base:
