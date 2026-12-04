@@ -5,10 +5,6 @@
 - gui/vizkit3d:
   branch: fix/remove_boost_system_and_fix_warnings
 
-# Boost 1.90, libxml2 2.15, Ruby 3.3, GCC 15: https://github.com/rock-core/tools-typelib/pull/14
-- typelib:
-  branch: fix/ubuntu_26.04
-
 # Boost 1.90 has no system component, CMake 4:
 # https://github.com/rock-core/drivers-aggregator/pull/7
 - drivers/aggregator:
@@ -21,6 +17,21 @@
 
 # CMake 4, Boost 1.90, GCC 15: https://github.com/rock-core/rtt/pull/23
 - rtt:
+  branch: fix/ubuntu_26.04
+
+# Boost 1.90 has no system component, CMake 4:
+# https://github.com/rock-cpp/lib_config/pull/24
+- tools/lib_config:
+  branch: fix/ubuntu_26.04
+
+# Boost 1.90 has no system component, CMake 4:
+# https://github.com/rock-cpp/orocos_cpp/pull/38
+- tools/orocos_cpp:
+  branch: fix/ubuntu_26.04
+
+# Boost 1.90 has no system component, CMake 4:
+# https://github.com/rock-cpp/orogen_model_exporter/pull/16
+- tools/orogen_model_exporter:
   branch: fix/ubuntu_26.04
 
 ### End of 26.04 PRs ###
@@ -54,6 +65,8 @@
   github: pierrewillenbrockdfki/gui-orogen-qt_base
   branch: feature/qt4-qt5
 
+# Pierre's Qt5 deployment support (global-init-qt5-support) +
+# https://github.com/rock-core/tools-orogen/pull/31 (until the fix is in global-init-qt5-support)
 - orogen:
-  github: pierrewillenbrockdfki/tools-orogen
-  branch: global-init-qt5-support
+  github: rock-core/tools-orogen
+  branch: fix/ubuntu_26.04-qt5
