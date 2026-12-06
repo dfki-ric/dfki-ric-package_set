@@ -47,6 +47,11 @@ jobs:
         Autobuild::CMake.define 'CMAKE_C_COMPILER_LAUNCHER', 'ccache'
         Autobuild::CMake.define 'CMAKE_CXX_COMPILER_LAUNCHER', 'ccache'
         EOF
+        # Temporary, 26.04: compiler command lines in the build logs (logs artifact), to find out
+        # where C++ standard flags are passed
+        if [ "${{ matrix.os }}" = ubuntu-26.04 ]; then
+          echo "Autobuild::CMake.define 'CMAKE_VERBOSE_MAKEFILE', 'ON'" >> autoproj/init.rb
+        fi
         # Check out the package sets. The package set overrides (e.g. the branch of
         # rock-package_set in overrides/ubuntu/*/overrides.yml) are linked into
         # autoproj/overrides.d only during this first pass and apply from the next update on.
