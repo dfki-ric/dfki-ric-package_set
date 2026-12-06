@@ -1,72 +1,49 @@
 ### Pending PRs only required for Ubuntu 26.04 ###
 # Remove when merged
-
-# Boost 1.90 has no system component: https://github.com/rock-core/gui-vizkit3d/pull/86
-- gui/vizkit3d:
-  branch: fix/remove_boost_system_and_fix_warnings
-
-# Boost 1.90 has no system component, CMake 4:
-# https://github.com/rock-core/drivers-aggregator/pull/7
-- drivers/aggregator:
-  branch: fix/ubuntu_26.04
-
-# Boost 1.90 has no system component, CMake 4:
-# https://github.com/rock-core/tools-service_discovery/pull/11
-- tools/service_discovery:
-  branch: fix/ubuntu_26.04
-
-# CMake 4, Boost 1.90, GCC 15: https://github.com/rock-core/rtt/pull/23
-- rtt:
-  branch: fix/ubuntu_26.04
-
-# Boost 1.90 has no system component, CMake 4:
-# https://github.com/rock-cpp/lib_config/pull/24
-- tools/lib_config:
-  branch: fix/ubuntu_26.04
-
-# Boost 1.90 has no system component, CMake 4:
-# https://github.com/rock-cpp/orocos_cpp/pull/38
-- tools/orocos_cpp:
-  branch: fix/ubuntu_26.04
-
-# Boost 1.90 has no system component, CMake 4:
-# https://github.com/rock-cpp/orogen_model_exporter/pull/16
-- tools/orogen_model_exporter:
-  branch: fix/ubuntu_26.04
-
+### No PRs at the moment
 ### End of 26.04 PRs ###
 
 
-# Same as for Ubuntu 22.04 and 24.04 (Qt5 instead of Qt4)
+# Qt5 instead of Qt4 (Ubuntu 22.04 and later); remove an entry when its changes are upstream
+
+# Not yet upstream: geographic osdep for Ubuntu >= 24.04, OMPL demos and urdfdom tests off,
+# Debian libqglviewer (https://github.com/rock-core/rock-package_set/pull/276 was closed)
 - pkg_set:github:/rock-core/rock-package_set.git:
   tag: ~
   branch: feature/qt4-qt5-cleanup2
   commit:
 
+# No PR yet
 - gui/robot_model:
   branch: feature/qt4-qt5
 
+# No PR yet
 - gui/control_ui:
   github: pierrewillenbrockdfki/gui-control_ui
   branch: feature/qt4-qt5
 
+# No PR yet
 - gui/rock-display:
   branch: feature/qt4-qt5
 
+# https://github.com/rock-tutorials/tutorials-designer_widget_tutorial/pull/4 (contains this
+# branch except one commit)
 - tutorials/designer_widget_tutorial:
   github: pierrewillenbrockdfki/tutorials-designer_widget_tutorial
   branch: feature/qt4-qt5
 
+# https://github.com/rock-tutorials/tutorials-vizkit3d_plugin_tutorial/pull/3
 - tutorials/vizkit3d_plugin_tutorial:
   github: pierrewillenbrockdfki/tutorials-vizkit3d_plugin_tutorial
   branch: feature/qt4-qt5
 
+# No PR yet
 - gui/orogen/qt_base:
   github: pierrewillenbrockdfki/gui-orogen-qt_base
   branch: feature/qt4-qt5
 
-# Pierre's Qt5 deployment support (global-init-qt5-support) +
-# https://github.com/rock-core/tools-orogen/pull/31 (until the fix is in global-init-qt5-support)
+# Qt5 deployment support, no PR yet
 - orogen:
-  github: rock-core/tools-orogen
-  branch: fix/ubuntu_26.04-qt5
+  github: pierrewillenbrockdfki/tools-orogen
+  branch: global-init-qt5-support
+

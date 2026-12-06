@@ -1,0 +1,44 @@
+# Branches of pending upstream PRs, mainly for Ubuntu 26.04, applied on all releases so that the
+# CI also checks them on 22.04 and 24.04. Only for the feat/ubuntu26 branch: remove an entry when
+# its PR is merged, and this file before the branch is merged.
+#
+# Applied after overrides/ubuntu/<release>/overrides.yml, so its entries win.
+
+# Boost 1.90 has no system component: https://github.com/rock-core/gui-vizkit3d/pull/86
+- gui/vizkit3d:
+  branch: fix/remove_boost_system_and_fix_warnings
+
+# Boost 1.90 has no system component, CMake 4:
+# https://github.com/rock-core/drivers-aggregator/pull/7
+- drivers/aggregator:
+  branch: fix/ubuntu_26.04
+
+# Boost 1.90 has no system component, CMake 4:
+# https://github.com/rock-core/tools-service_discovery/pull/11
+- tools/service_discovery:
+  branch: fix/ubuntu_26.04
+
+# CMake 4, Boost 1.90, GCC 15: https://github.com/rock-core/rtt/pull/23
+- rtt:
+  branch: fix/ubuntu_26.04
+
+# Boost 1.90 has no system component, CMake 4:
+# https://github.com/rock-cpp/lib_config/pull/24
+- tools/lib_config:
+  branch: fix/ubuntu_26.04
+
+# Boost 1.90 has no system component, CMake 4:
+# https://github.com/rock-cpp/orocos_cpp/pull/38
+- tools/orocos_cpp:
+  branch: fix/ubuntu_26.04
+
+# Boost 1.90 has no system component, CMake 4:
+# https://github.com/rock-cpp/orogen_model_exporter/pull/16
+- tools/orogen_model_exporter:
+  branch: fix/ubuntu_26.04
+
+# Pierre's Qt5 deployment support (global-init-qt5-support, see overrides/ubuntu/*) +
+# https://github.com/rock-core/tools-orogen/pull/31 (until the fix is in global-init-qt5-support)
+- orogen:
+  github: rock-core/tools-orogen
+  branch: fix/ubuntu_26.04-qt5
