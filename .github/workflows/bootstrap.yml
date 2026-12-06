@@ -70,6 +70,7 @@ jobs:
         ccache --set-config=compression=true
 
     - name: Build
+      id: build
       run: |
         # -k: build everything buildable and list all failures (still fails the step)
         cd ws && source env.sh && autoproj build --no-interactive -k
@@ -83,6 +84,12 @@ jobs:
         name: logs-${{ matrix.os }}
         path: ws/install/**/log/
         if-no-files-found: ignore
+
+    - name: Evict old ccache entries
+      # Drop objects of old source revisions, so that the saved cache does not keep growing.
+      # Only after a successful build: a failed one may not have used everything it needs.
+      if: steps.build.outcome == 'success'
+      run: ccache --evict-older-than 2d
 
     - name: Show ccache stats
       if: always()
