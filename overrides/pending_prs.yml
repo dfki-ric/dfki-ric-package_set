@@ -53,6 +53,11 @@
   github: chhtz/planning-sbpl_spline_primitives
   branch: fix/ubuntu_26.04
 
+# PCL 1.15 and CGAL 6 need C++17 (no hardcoded C++14 any more), CMake 4:
+# https://github.com/dfki-ric/orogen-ugv_nav4d/pull/4
+- planning/orogen/ugv_nav4d:
+  branch: fix/ubuntu_26.04
+
 # Pierre's Qt5 deployment support (global-init-qt5-support, see overrides/ubuntu/*) +
 # https://github.com/rock-core/tools-orogen/pull/31 (until the fix is in global-init-qt5-support)
 - orogen:
