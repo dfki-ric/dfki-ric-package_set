@@ -28,6 +28,9 @@ jobs:
         # Retry failed downloads and give up on stalled connections sooner (default 120 s)
         echo 'Acquire::Retries "3"; Acquire::http::Timeout "30";' |
           sudo tee /etc/apt/apt.conf.d/80-ci-retries
+        # Recommended packages (also of the osdeps that autoproj installs) are hundreds of MB the
+        # build does not need, e.g. pocketsphinx-en-us, modemmanager, wpasupplicant
+        echo 'APT::Install-Recommends "false";' | sudo tee /etc/apt/apt.conf.d/80-ci-no-recommends
         sudo apt-get -y update && sudo apt-get -y install wget ruby-dev git build-essential ccache
         git config --global user.name "GitHub runner" && git config --global user.email "runner@github.com"
 
