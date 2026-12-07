@@ -4,6 +4,11 @@
 #
 # Applied after overrides/ubuntu/<release>/overrides.yml, so its entries win.
 
+# Boost 1.90 has no system component (rock_testsuite, e.g. gui/vizkit3d_debug_drawings):
+# https://github.com/rock-core/base-cmake/pull/100
+- base/cmake:
+  branch: fix/ubuntu_26.04
+
 # Boost 1.90 has no system component: https://github.com/rock-core/gui-vizkit3d/pull/86
 - gui/vizkit3d:
   branch: fix/remove_boost_system_and_fix_warnings
@@ -35,6 +40,17 @@
 # Boost 1.90 has no system component, CMake 4:
 # https://github.com/rock-cpp/orogen_model_exporter/pull/16
 - tools/orogen_model_exporter:
+  branch: fix/ubuntu_26.04
+
+# PCL 1.15 needs C++17 (no hardcoded C++14 any more), CMake 4:
+# https://github.com/dfki-ric/slam-orogen-maps/pull/3
+- slam/orogen/maps:
+  branch: fix/ubuntu_26.04
+
+# Boost 1.90 has no system component (viz/gui), CMake 4:
+# https://github.com/rock-planning/planning-sbpl_spline_primitives/pull/12
+- planning/sbpl_spline_primitives:
+  github: chhtz/planning-sbpl_spline_primitives
   branch: fix/ubuntu_26.04
 
 # Pierre's Qt5 deployment support (global-init-qt5-support, see overrides/ubuntu/*) +
