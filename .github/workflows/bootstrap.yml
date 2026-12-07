@@ -25,6 +25,9 @@ jobs:
 
     - name: Install dependencies
       run: |
+        # Retry failed downloads and give up on stalled connections sooner (default 120 s)
+        echo 'Acquire::Retries "3"; Acquire::http::Timeout "30";' |
+          sudo tee /etc/apt/apt.conf.d/80-ci-retries
         sudo apt-get -y update && sudo apt-get -y install wget ruby-dev git build-essential ccache
         git config --global user.name "GitHub runner" && git config --global user.email "runner@github.com"
 
@@ -51,6 +54,9 @@ jobs:
         source env.sh && autoproj update --config --no-interactive
 
     - name: Update
+      # Normally 2-8 minutes, but stalled apt downloads from the Azure mirror hung it for 30+
+      # minutes, undetected by apt's own timeouts; fail instead (rerun the job manually)
+      timeout-minutes: 20
       run: |
         # -k: report all import/osdeps errors at once (still fails the step)
         cd ws && source env.sh && autoproj update --no-interactive -k
