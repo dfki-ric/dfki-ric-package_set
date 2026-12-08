@@ -27,6 +27,12 @@ jobs:
 
     - name: Install dependencies
       run: |
+        # Retry failed downloads and give up on stalled connections sooner (default 120 s)
+        echo 'Acquire::Retries "3"; Acquire::http::Timeout "30";' |
+          sudo tee /etc/apt/apt.conf.d/80-ci-retries
+        # Recommended packages (also of the osdeps that autoproj installs) are hundreds of MB the
+        # build does not need, e.g. pocketsphinx-en-us, modemmanager, wpasupplicant
+        echo 'APT::Install-Recommends "false";' | sudo tee /etc/apt/apt.conf.d/80-ci-no-recommends
         sudo apt-get -y update && sudo apt-get -y install wget ruby-dev git build-essential ccache
         git config --global user.name "GitHub runner" && git config --global user.email "runner@github.com"
 
@@ -42,22 +48,18 @@ jobs:
         # Build the checked-out commit (for PRs: the merge commit), not master from GitHub
         sed -i "s|github: dfki-ric/dfki-ric-package_set|$GITHUB_WORKSPACE/dfki.ric|" autoproj/manifest
         grep -qF -- "- $GITHUB_WORKSPACE/dfki.ric" autoproj/manifest
-        # Use ccache for all CMake packages
-        cat >> autoproj/init.rb <<'EOF'
-        Autobuild::CMake.define 'CMAKE_C_COMPILER_LAUNCHER', 'ccache'
-        Autobuild::CMake.define 'CMAKE_CXX_COMPILER_LAUNCHER', 'ccache'
-        EOF
-        # Temporary, 26.04: compiler command lines in the build logs (logs artifact), to find out
-        # where C++ standard flags are passed
-        if [ "${{ matrix.os }}" = ubuntu-26.04 ]; then
-          echo "Autobuild::CMake.define 'CMAKE_VERBOSE_MAKEFILE', 'ON'" >> autoproj/init.rb
-        fi
+        # CI settings: ccache, verbose build logs (.ci/init.rb), Release builds (.ci/overrides.rb)
+        cat "$GITHUB_WORKSPACE/dfki.ric/.ci/init.rb" >> autoproj/init.rb
+        cp "$GITHUB_WORKSPACE/dfki.ric/.ci/overrides.rb" autoproj/overrides.d/99-ci.rb
         # Check out the package sets. The package set overrides (e.g. the branch of
         # rock-package_set in overrides/ubuntu/*/overrides.yml) are linked into
         # autoproj/overrides.d only during this first pass and apply from the next update on.
         source env.sh && autoproj update --config --no-interactive
 
     - name: Update
+      # Normally 2-8 minutes, but stalled apt downloads from the Azure mirror hung it for 30+
+      # minutes, undetected by apt's own timeouts; fail instead (rerun the job manually)
+      timeout-minutes: 20
       run: |
         # -k: report all import/osdeps errors at once (still fails the step)
         cd ws && source env.sh && autoproj update --no-interactive -k
