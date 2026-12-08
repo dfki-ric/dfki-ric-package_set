@@ -8,6 +8,8 @@
 #   ruby autoproj_bootstrap manifest
 #   source env.sh && autoproj update --config && autoproj update && autoproj build
 # (The package set overrides apply only after the first update of the configuration.)
+# Optional, as in the CI: append .ci/init.rb to autoproj/init.rb (ccache, verbose build logs)
+# and copy .ci/overrides.rb to autoproj/overrides.d/ (Release builds) before the first update.
 
 package_sets:
     - github: dfki-ric/dfki-ric-package_set

@@ -46,11 +46,9 @@ jobs:
         # Build the checked-out commit (for PRs: the merge commit), not master from GitHub
         sed -i "s|github: dfki-ric/dfki-ric-package_set|$GITHUB_WORKSPACE/dfki.ric|" autoproj/manifest
         grep -qF -- "- $GITHUB_WORKSPACE/dfki.ric" autoproj/manifest
-        # Use ccache for all CMake packages
-        cat >> autoproj/init.rb <<'EOF'
-        Autobuild::CMake.define 'CMAKE_C_COMPILER_LAUNCHER', 'ccache'
-        Autobuild::CMake.define 'CMAKE_CXX_COMPILER_LAUNCHER', 'ccache'
-        EOF
+        # CI settings: ccache, verbose build logs (.ci/init.rb), Release builds (.ci/overrides.rb)
+        cat "$GITHUB_WORKSPACE/dfki.ric/.ci/init.rb" >> autoproj/init.rb
+        cp "$GITHUB_WORKSPACE/dfki.ric/.ci/overrides.rb" autoproj/overrides.d/99-ci.rb
         # Check out the package sets. The package set overrides (e.g. the branch of
         # rock-package_set in overrides/ubuntu/*/overrides.yml) are linked into
         # autoproj/overrides.d only during this first pass and apply from the next update on.
