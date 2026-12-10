@@ -1,9 +1,19 @@
 ######################
+# Control
+######################
+
+cmake_package 'control/srdfdom'
+
+######################
 # Planning
 ######################
 
-cmake_package 'planning/ugv_nav4d'
+cmake_package 'planning/collision_detection'
+cmake_package 'planning/kinematics_library'
+cmake_package 'planning/motion_planners'
+cmake_package 'planning/robot_model'
 cmake_package 'planning/traversability_generator3d'
+cmake_package 'planning/ugv_nav4d'
 
 ######################
 # SLAM

@@ -22,3 +22,11 @@ envire/fcl:
     osdep: fcl
 external/fcl:
     osdep: fcl
+# libfcl-dev is built against libccd-dev (double precision). A source build of libccd defaults to
+# single precision and crashes Ubuntu's FCL ("stack smashing detected").
+ccd:
+    default: libccd-dev
+envire/libccd:
+    osdep: ccd
+nlopt:
+    default: libnlopt-cxx-dev
