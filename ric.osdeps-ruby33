@@ -1,9 +1,12 @@
 # Only loaded when autoproj runs on Ruby 3.3 (e.g. Ubuntu 26.04).
 # autoproj aliases 'ruby' to 'ruby<major><minor>' of the running Ruby, and its default.osdeps
 # defines only up to ruby32. Remove when https://github.com/rock-core/autoproj adds ruby33.
+# See: https://github.com/rock-core/autoproj/pull/439
 ruby33: ignore
 
 # orocos.toolchain defines ruby-dev only in its per-version osdeps files, up to Ruby 3.2.
-# Remove when https://github.com/orocos-toolchain/autoproj defines it for Ruby 3.3.
+# Remove when https://github.com/orocos-toolchain/autoproj defines it for Ruby 3.3, see
+# https://github.com/orocos-toolchain/autoproj/pull/41 (adds orocos.osdeps-ruby33; suggested
+# there instead: define it once in orocos.osdeps and drop the per-version files).
 ruby-dev:
     default: ignore
