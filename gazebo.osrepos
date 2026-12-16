@@ -1,0 +1,15 @@
+# Ubuntu 26.04 ships no SDFormat (control/sdformat, needed by control/kdl_parser): it comes from
+# the gazebo package repository, like on 24.04 (rock-package_set's gazebo.osrepos). Remove when
+# rock-package_set has this entry.
+# 26.04 has no apt-key: the key needs a name (signed-by keyring), referenced by the repository
+# entry. This needs autoproj > 2.18.1 (https://github.com/rock-core/autoproj/pull/427; until it
+# is released, bootstrap 26.04 with --dev).
+- ubuntu:
+    - resolute:
+        - type: repo
+          repo: deb http://packages.osrfoundation.org/gazebo/ubuntu-stable resolute main
+          key: gazebo
+        - type: key
+          name: gazebo
+          id: D2486D2DD83DB69272AFE98867170598AF249743
+          url: https://packages.osrfoundation.org/gazebo.key

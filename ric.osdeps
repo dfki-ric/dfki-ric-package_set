@@ -45,3 +45,19 @@ envire/libccd:
     osdep: ccd
 nlopt:
     default: libnlopt-cxx-dev
+
+# Same as in rock-package_set, plus Ubuntu 26.04 (libsdformat16-dev from the gazebo package
+# repository, see gazebo.osrepos). Remove when rock-package_set has it.
+control/sdformat:
+    ubuntu:
+        '14.04,14.10,15.04,15.10': nonexistent
+        '16.04,16.10,17.04,17.10': libsdformat4-dev
+        '18.04,20.04': libsdformat6-dev
+        '24.04': libsdformat15-dev
+        '26.04': libsdformat16-dev
+        default: libsdformat-dev
+    debian:
+        jessie,wheezy,squeeze: nonexistent
+        stretch: libsdformat4-dev
+        default: libsdformat6-dev
+    gentoo: dev-libs/sdformat
