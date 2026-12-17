@@ -23,6 +23,13 @@ version_control:
         - $AUTOPROJ_SOURCE_DIR/patches/srdfdom.patch
 
 ######################
+# External
+######################
+
+    - external/fcl:
+      github: flexible-collision-library/fcl
+
+######################
 # Planning
 ######################
 

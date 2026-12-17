@@ -5,6 +5,14 @@
 cmake_package 'control/srdfdom'
 
 ######################
+# External
+######################
+
+cmake_package 'external/fcl' do |pkg|
+    pkg.define "BUILD_TESTING", "OFF"
+end
+
+######################
 # Planning
 ######################
 

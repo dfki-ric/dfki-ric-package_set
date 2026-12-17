@@ -1,0 +1,13 @@
+<package>
+  <description brief="Flexible Collision Library">
+    Library for collision detection and proximity queries (distance, continuous collision
+    detection) on triangle meshes and geometric primitives.
+  </description>
+  <license>BSD License</license>
+  <url>https://github.com/flexible-collision-library/fcl</url>
+  <tags>stable</tags>
+
+  <depend package="eigen3" />
+  <depend package="ccd" />
+  <depend package="octomap" />
+</package>

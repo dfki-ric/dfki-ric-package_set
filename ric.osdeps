@@ -32,6 +32,10 @@ octomap:
 slam/octomap:
     osdep: octomap
 fcl:
+    ubuntu:
+        # FCL 0.5 has no fcl/fcl.h (FCL >= 0.6): build external/fcl from source (see overrides.rb)
+        '18.04,20.04': nonexistent
+        default: libfcl-dev
     default: libfcl-dev
 envire/fcl:
     osdep: fcl
