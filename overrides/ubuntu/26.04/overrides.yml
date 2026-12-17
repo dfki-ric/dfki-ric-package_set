@@ -1,4 +1,4 @@
 ### Pending PRs only required for Ubuntu 26.04 ###
 # Remove when merged
-### No PRs at the moment
+### No PRs at the moment (kdl_parser, kinematics_library, robot_model: see ../../pending_prs.yml)
 ### End of 26.04 PRs ###

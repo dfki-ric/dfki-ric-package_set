@@ -32,8 +32,36 @@ octomap:
 slam/octomap:
     osdep: octomap
 fcl:
+    ubuntu:
+        # FCL 0.5 has no fcl/fcl.h (FCL >= 0.6): build external/fcl from source (see overrides.rb)
+        '18.04,20.04': nonexistent
+        default: libfcl-dev
     default: libfcl-dev
 envire/fcl:
     osdep: fcl
 external/fcl:
     osdep: fcl
+# libfcl-dev is built against libccd-dev (double precision). A source build of libccd defaults to
+# single precision and crashes Ubuntu's FCL ("stack smashing detected").
+ccd:
+    default: libccd-dev
+envire/libccd:
+    osdep: ccd
+nlopt:
+    default: libnlopt-cxx-dev
+
+# Same as in rock-package_set, plus Ubuntu 26.04 (libsdformat16-dev from the gazebo package
+# repository, see gazebo.osrepos). Remove when rock-package_set has it.
+control/sdformat:
+    ubuntu:
+        '14.04,14.10,15.04,15.10': nonexistent
+        '16.04,16.10,17.04,17.10': libsdformat4-dev
+        '18.04,20.04': libsdformat6-dev
+        '24.04': libsdformat15-dev
+        '26.04': libsdformat16-dev
+        default: libsdformat-dev
+    debian:
+        jessie,wheezy,squeeze: nonexistent
+        stretch: libsdformat4-dev
+        default: libsdformat6-dev
+    gentoo: dev-libs/sdformat

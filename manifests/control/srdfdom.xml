@@ -1,0 +1,14 @@
+<package>
+  <description brief="Parser for the Semantic Robot Description Format (SRDF)">
+  Parser for the Semantic Robot Description Format (SRDF).
+  </description>
+  <author>Ioan Sucan</author>
+  <license>BSD</license>
+  <url>https://github.com/ros-planning/srdfdom</url>
+
+  <depend package="boost" />
+  <depend package="external/tinyxml" />
+  <depend package="base/console_bridge" />
+  <depend package="control/urdfdom_headers" />
+  <depend package="control/urdfdom" />
+</package>

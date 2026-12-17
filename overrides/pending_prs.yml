@@ -1,0 +1,18 @@
+# Pending PRs, applied on all releases (only Ubuntu 26.04 needs them, but this way the CI
+# also tests them on the older releases). Remove an entry when its PR is merged.
+# Keep this file even when empty: autoproj fails on the dangling link in autoproj/overrides.d
+# that deleting it would leave behind.
+
+# https://github.com/rock-control/control-kdl_parser/pull/13: CMake 4, Boost 1.90 (no system
+# component), SDFormat 16 (unversioned sdformat.pc)
+- control/kdl_parser:
+  github: chhtz/control-kdl_parser
+  branch: fix/ubuntu_26.04
+
+# Boost 1.90 has no system component
+# https://github.com/rock-planning/kinematics_library/pull/7 (drops Boost, which it does not use)
+- planning/kinematics_library:
+  branch: fix/ubuntu_26.04
+# https://github.com/rock-planning/robot_model/pull/4
+- planning/robot_model:
+  branch: fix/ubuntu_26.04
